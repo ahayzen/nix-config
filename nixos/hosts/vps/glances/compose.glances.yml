@@ -4,7 +4,7 @@
 
 services:
   glances:
-    image: docker.io/nicolargo/glances:4.5.9@sha256:1d994d181732cfbf68b7c5826a1f71b89624e3eaaa2fe28b28048b2f61b200d7
+    image: docker.io/nicolargo/glances:5.0.0@sha256:7630ccc497abc4a0713df64ae1b05d181c218394846c2bb85f655271221c9446
     environment:
       - "GLANCES_OPT=-w"
     expose:
