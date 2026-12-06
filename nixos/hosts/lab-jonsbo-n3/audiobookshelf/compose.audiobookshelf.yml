@@ -4,7 +4,7 @@
 
 services:
   audiobookshelf:
-    image: ghcr.io/advplyr/audiobookshelf:2.38.0@sha256:60064c23f32fd9099fd39e82c5132c51701d1221135bbca04cd099b589e1edc3
+    image: ghcr.io/advplyr/audiobookshelf:v3@sha256:f6cebe755827bd8725937827c5dfccc7706e0666559c5a7dabda51652a8869a7
     expose:
       - 80
     networks:
