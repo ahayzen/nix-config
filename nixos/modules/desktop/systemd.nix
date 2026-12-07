@@ -11,6 +11,6 @@
   # https://github.com/systemd/systemd/pull/18386
   systemd = {
     settings.Manager.DefaultTimeoutStopSec = "15s";
-    user.extraConfig = "DefaultTimeoutStopSec=15s";
+    user.settings.Manager.DefaultTimeoutStopSec = "15s";
   };
 }
