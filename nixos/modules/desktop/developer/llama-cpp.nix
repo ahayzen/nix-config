@@ -19,7 +19,7 @@
   # Add llama-cpp to system packages so that it can be used from the terminal too
   #
   # TODO: FUTURE: potentially remove unstable after 26.05
-  environment.systemPackages = [ inputs.nixpkgs-unstable.legacyPackages.${config.ahayzen.platform}.llama-cpp ];
+  environment.systemPackages = [ config.services.llama-cpp.package ];
 
   # Store presets in /etc then can be easily used for custom runners too
   environment.etc = {

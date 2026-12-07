@@ -8,11 +8,38 @@
     ./disko-config.nix
     inputs.nixos-hardware.nixosModules.common-cpu-intel-cpu-only
     inputs.nixos-hardware.nixosModules.common-gpu-intel
-    inputs.nixos-hardware.nixosModules.common-gpu-nvidia-disable
+    "${inputs.nixos-hardware}/common/gpu/nvidia/pascal"
+    # TODO: FUTURE: https://github.com/NixOS/nixos-hardware/pull/2150
+    # inputs.nixos-hardware.nixosModules.common-gpu-nvidia-pascal
   ];
 
   ahayzen = {
     hostName = "desktop-scan-2017-kdab";
+  };
+
+  # Allow installation of non-free Nvidia drivers
+  nixpkgs.config.allowUnfree = true;
+
+  # Override the llama-cpp package to enable blas and vulkan together
+  services.llama-cpp.package = lib.mkForce (
+    inputs.nixpkgs-unstable.legacyPackages.${config.ahayzen.platform}.llama-cpp.override {
+      # NOTE: force enabling blas for the CPU
+      blasSupport = true;
+      # NOTE: force enabling vulkan for the nvidia GPU
+      vulkanSupport = true;
+    }
+  );
+
+  # Ensure that nvidia video driver is not used for x11 or wayland
+  #
+  # NOTE: we only want to use the nvidia card for compute
+  services.xserver.videoDrivers = lib.mkForce [ "modesetting" "fbdev" ];
+
+  # Tell llama.cpp which device is the vulkan target
+  #
+  # NOTE: index 1 for the nvidia card from `llama-cli --list-devices`
+  systemd.services.llama-cpp.environment = {
+    GGML_VK_VISIBLE_DEVICES = "1";
   };
 
   # Increase disk size for build VM
