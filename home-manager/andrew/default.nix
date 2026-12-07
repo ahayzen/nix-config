@@ -25,6 +25,8 @@
   config = {
     # Set our catppuccin theme
     catppuccin = {
+      enable = true;
+      autoEnable = false;
       flavor = "mocha";
     };
 
