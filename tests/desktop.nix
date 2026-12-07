@@ -27,6 +27,12 @@
 
       environment.etc."ahayzen.com/expected/gnome".source = ./expected/gnome;
 
+      # Increase timeouts so warnings don't appear in the terminal if CPU constrained
+      programs.starship.settings = {
+        command_timeout = 5000;
+        scan_timeout = 1000;
+      };
+
       # Force no date or seconds in the clock for consistent screenshots
       # and enable Do Not Disturb to avoid notifications
       # and do not enable system monitor
