@@ -8,11 +8,6 @@
   # https://github.com/NixOS/nixpkgs/pull/284135/
   boot = {
     initrd = {
-      # Enable systemd for stage 1
-      #
-      # TODO: FUTURE: this might become default
-      systemd.enable = true;
-
       # When using systemd enable LVM support otherwise cannot boot
       services.lvm.enable = true;
     };
