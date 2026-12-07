@@ -29,6 +29,7 @@
 
       # Force no date or seconds in the clock for consistent screenshots
       # and enable Do Not Disturb to avoid notifications
+      # and do not enable system monitor
       services.desktopManager.gnome = {
         extraGSettingsOverrides = ''
           [org.gnome.desktop.interface]
@@ -37,6 +38,9 @@
 
           [org.gnome.desktop.notifications]
           show-banners = false
+
+          [org.gnome.shell]
+          enabled-extensions = ['caffeine@patapon.info', 'drive-menu@gnome-shell-extensions.gcampax.github.com', 'places-menu@gnome-shell-extensions.gcampax.github.com']
         '';
 
         extraGSettingsOverridePackages = [
