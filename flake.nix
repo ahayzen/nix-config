@@ -13,7 +13,7 @@
 
     catppuccin = {
       inputs.nixpkgs.follows = "nixpkgs";
-      url = "github:catppuccin/nix/release-26.05";
+      url = "github:catppuccin/nix/release-26.11";
     };
 
     disko = {
@@ -28,7 +28,7 @@
 
     home-manager = {
       inputs.nixpkgs.follows = "nixpkgs";
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
     };
 
     nix-flatpak.url = "github:gmodena/nix-flatpak/latest";
@@ -38,7 +38,7 @@
       url = "github:NixOS/nixos-hardware/master";
     };
 
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     # TODO: FUTURE: potentially remove after 26.05
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
