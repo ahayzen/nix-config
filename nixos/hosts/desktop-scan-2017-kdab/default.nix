@@ -20,6 +20,13 @@
   # Allow installation of non-free Nvidia drivers
   nixpkgs.config.allowUnfree = true;
 
+  # Isolate display rendering to the intel iGPU leaving the nvidia card for compute
+  hardware.nvidia.prime = {
+    offload.enable = true;
+    intelBusId = "PCI:0:2:0";
+    nvidiaBusId = "PCI:1:0:0";
+  };
+
   # Override the llama-cpp package to enable blas and vulkan together
   services.llama-cpp.package = lib.mkForce (
     inputs.nixpkgs-unstable.legacyPackages.${config.ahayzen.platform}.llama-cpp.override {
@@ -29,11 +36,6 @@
       vulkanSupport = true;
     }
   );
-
-  # Ensure that nvidia video driver is not used for x11 or wayland
-  #
-  # NOTE: we only want to use the nvidia card for compute
-  services.xserver.videoDrivers = lib.mkForce [ "modesetting" "fbdev" ];
 
   # Tell llama.cpp which device is the vulkan target
   #
