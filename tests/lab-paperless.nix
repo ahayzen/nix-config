@@ -122,7 +122,7 @@
 
     with subtest("Test paperless"):
       # Wait for paperless to start
-      wait_for_paperless_cmd = 'journalctl --boot --no-pager --quiet --unit docker.service --grep "Listening at: http://:::8000"'
+      wait_for_paperless_cmd = 'journalctl --boot --no-pager --quiet --unit docker.service --grep "Listening at: http://\[::\]:8000"'
       lab.wait_until_succeeds(wait_for_paperless_cmd, timeout=60)
 
       # Wait for paperless celery working to start
