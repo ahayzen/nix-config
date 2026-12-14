@@ -24,7 +24,7 @@ services:
       # Init group 1
       - INIT_USERNAME=admin
       - INIT_PASSWORD=changeme1234
-      - INIT_HOST=wg-easy.hayzen.uk
+      - INIT_HOST=hayzen.uk
       - INIT_PORT=51820
       # Init group 2
       - INIT_DNS=172.29.230.130
