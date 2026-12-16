@@ -4,7 +4,7 @@
 
 services:
   bookstack:
-    image: ghcr.io/linuxserver/bookstack:version-v26.09.3@sha256:d7d8ec7e1833ad27062475edbe18a234c15ed65033cea94a7aa7638fd3ae0f02
+    image: ghcr.io/linuxserver/bookstack:version-v26.12.1@sha256:7d4ed5088c55a7c4c32cbd50619928bdbc8f928a7e266f8b5b2388cd38f4662c
     depends_on:
       - bookstack-database
     environment:
