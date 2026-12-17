@@ -2,7 +2,16 @@
 #
 # SPDX-License-Identifier: MPL-2.0
 
-{ config, ... }: {
+{ config, lib, ... }: {
+  # Setup docker access tokens
+  age.secrets.docker_access_tokens = lib.mkIf (!config.ahayzen.testing) {
+    file = ../../../secrets/docker_access_tokens.json.age;
+    path = "/root/.docker/config.json";
+    owner = "root";
+    group = "root";
+    mode = "0600";
+  };
+
   # Define the unpriv user for docker
   #
   # Set this to a high id so that we remain stable
