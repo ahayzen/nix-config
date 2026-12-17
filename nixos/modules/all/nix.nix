@@ -30,7 +30,7 @@
 
     # Use access token to avoid rate limits when pulling from github
     extraOptions = lib.mkIf (!config.ahayzen.testing) ''
-      !include {config.age.secrets.nix_access_tokens.path}
+      !include ${config.age.secrets.nix_access_tokens.path}
     '';
 
     # Enable garbage collection
