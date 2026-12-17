@@ -9,6 +9,7 @@ in
   # Note use the following command for generating random tokens
   # `$(< /dev/urandom tr -dc 'a-zA-Z0-9' | fold -w 256 | head -n 1)`
 
+  "nix_access_tokens.age".publicKeys = publicKeys.group.hosts.desktop ++ publicKeys.group.hosts.headless ++ publicKeys.group.users.developer;
   "local-py_ahayzen-com.age".publicKeys = [ publicKeys.host.vps ] ++ publicKeys.group.users.developer;
   "local-py_yumekasaito-com.age".publicKeys = [ publicKeys.host.vps ] ++ publicKeys.group.users.developer;
   "ntfy_auth_secrets.age".publicKeys = [ publicKeys.host.vps ] ++ publicKeys.group.users.developer;

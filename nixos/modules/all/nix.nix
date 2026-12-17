@@ -2,12 +2,22 @@
 #
 # SPDX-License-Identifier: MPL-2.0
 
-{ config, pkgs, ... }: {
+{ config, lib, pkgs, ... }: {
   # For nix flakes to work
   environment.systemPackages = with pkgs; map lib.lowPrio [
     curl
     gitMinimal
   ];
+
+  age.secrets = lib.mkIf (!config.ahayzen.testing) {
+    nix_access_tokens = {
+      file = ../../../secrets/nix_access_tokens.age;
+      # Set correct owner otherwise docker cannot read the file
+      mode = "0440";
+      owner = "root";
+      group = "wheel";
+    };
+  };
 
   # Allow for any firmware with a license allowing for redistribution
   hardware.enableRedistributableFirmware = true;
@@ -17,6 +27,11 @@
     #
     # https://github.com/NixOS/nix/issues/2982#issuecomment-2477618346
     channel.enable = false;
+
+    # Use access token to avoid rate limits when pulling from github
+    extraOptions = lib.mkIf (!config.ahayzen.testing) ''
+      !include {config.age.secrets.nix_access_tokens.path}
+    '';
 
     # Enable garbage collection
     gc = {
